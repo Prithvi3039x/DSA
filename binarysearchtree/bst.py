@@ -1,59 +1,69 @@
 class Node:
-    def __init__(self,value):
+    def __init__(self,data):
+        self.data = data
         self.left = None
-        self.data = value
         self.right = None
 
 class BST:
     def __init__(self):
         self.root = None
 
-    def insert(self,new_node):
+    def insert(self,data):
+        new_node = Node(data)
+
         if self.root is None:
             self.root = new_node
             return
 
         current = self.root
+
         while True:
-            if new_node.data < current.data:
+            if data < current.data:
+
                 if current.left is None:
                     current.left = new_node
                     return
+
                 current = current.left
-            elif new_node.data > current.data:
+
+            else:
                 if current.right is None:
                     current.right = new_node
                     return
+
                 current = current.right
-            else:
-                return
+    def inorder(self,root):
+        if root is None:
+            return
 
-    def search(self, value):
-        current = self.root
-        while current is not None:
-            if value == current.data:
-                return current
-            current = current.left if value < current.data else current.right
-        return None
+        self.inorder(root.left)
+        print(root.data, end=" ")
+        self.inorder(root.right)
 
-    def inorder(self):
-        values = []
+    def preorder(self,root):
+        if root is None:
+            return
+    
+        print(root.data, end=" ")
+        self.preorder(root.left)
+        self.preorder(root.right)
 
-        def traverse(node):
-            if node is None:
-                return
-            traverse(node.left)
-            values.append(node.data)
-            traverse(node.right)
+    def postorder(self,root):
+        if root is None:
+            return
+    
+        self.postorder(root.left)
+        self.postorder(root.right)
+        print(root.data, end=" ")
+    
 
-        traverse(self.root)
-        return values
+        
+b = BST()
 
-b1 = BST()
-b1.insert(Node(100))
-b1.insert(Node(10))
-b1.insert(Node(45))
-b1.insert(Node(0))
-b1.insert(Node(56))
-b1.insert(Node(65))
-print(b1.inorder())
+value = [10,30,35,32,123,12,11,56,98]
+
+for i in value:
+    b.insert(i)
+
+b.inorder(b.root)
+        
